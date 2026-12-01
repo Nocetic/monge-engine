@@ -26,6 +26,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 BUILD = Path(os.environ.get("MONGE_CORE_BUILD", "/Volumes/MongeDev/build/monge-core"))  # core/build.py çıktısı
 ORCA = Path("/Volumes/MongeDev/sources/OrcaSlicer")
+ENGINE_REPO = "https://github.com/Nocetic/monge-engine"
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/Volumes/MongeDev/build/MongeEngine.bundle")
 
 # libslic3r'ın dilimleme, kalibrasyon ve proje yolunda okuduğu kaynaklar (resources_dir() kullanımları).
@@ -75,15 +76,18 @@ def main() -> int:
     commit = subprocess.run(["git", "-C", str(ORCA), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     (resources / "NOTICE.md").write_text(f"""# monge-engine
 
-Monge'nin dilimleme motoru: Monge Core (`core/`) + OrcaSlicer 2.4.2 motoru (libslic3r).
+The slicing engine of Monge: Monge Core (`core/`) on the OrcaSlicer 2.4.2 engine (libslic3r).
 
-- Lisans: GNU Affero General Public License v3.0 (`LICENSE`). Kaynak kodu: Monge Core ve bu paketin
-  oluşturulma betikleri ile OrcaSlicer kaynağı (commit `{commit or 'bilinmiyor'}`, değiştirilmeden).
-- Bu klasör ayrı bir programdır. Monge uygulaması onu kütüphane olarak bağlamaz; `PROTOCOL.md`'deki
-  protokolle ayrı süreç olarak konuşur.
-- `orca`, `printers` (profiller, ürün görselleri) ve `schema` içindeki
-  çeviriler OrcaSlicer deposundan türetilmiştir; ürün görsellerinin hakları ilgili üreticilere ait olabilir.
+- License: GNU Affero General Public License v3.0 (`LICENSE`).
+- Source code: {ENGINE_REPO}. Each Monge release has a matching tag (`v` + the Monge version); its
+  release page also carries the OrcaSlicer source (commit `{commit or 'unknown'}`, unmodified) and the
+  source archives of the libraries it was built with.
+- This folder is a separate program. The Monge app does not link it as a library; it talks to it as a
+  separate process over the protocol in `PROTOCOL.md`.
+- Files under `orca`, `printers` (profiles, product images) and the translations in `schema` are derived
+  from the OrcaSlicer repository; product images may belong to their manufacturers.
 """)
+
     manifest = {"engine": subprocess.run([str(contents / "MacOS/monge-engine"), "version"], capture_output=True, text=True).stdout.strip(),
                 "orca_commit": commit, "protocol": 1}
     (resources / "engine.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))

@@ -11,6 +11,20 @@ it starts this program and talks to it through that protocol.
 This repository is the complete corresponding source for the `MongeEngine.bundle` and
 `OpenSCAD.bundle` helpers shipped inside Monge.app.
 
+## Releases and corresponding source
+
+Each Monge release has a tag here named `v` + the Monge version (for example `v0.1.0`). The engine and
+OpenSCAD helper inside that Monge version are built from the tagged commit. The release page also carries
+the complete source of what they are built on:
+
+| Asset | Contents |
+| --- | --- |
+| `orcaslicer-2.4.2-8500fcd-source.tar.gz` | OrcaSlicer at commit `8500fcd`, unmodified |
+| `orcaslicer-dependency-sources.tar` | Source archives of the libraries OrcaSlicer's dependency build downloads |
+| `openscad-e11e0d0-source.tar.gz` | OpenSCAD at commit `e11e0d0` with its submodules, unmodified |
+| `openscad-dependency-sources.tar` | Source archives of the libraries bundled with the OpenSCAD helper |
+| `SHA256SUMS` | Checksums of the assets above |
+
 ## License
 
 GNU Affero General Public License v3.0, see [`LICENSE`](LICENSE). OrcaSlicer, which this engine is

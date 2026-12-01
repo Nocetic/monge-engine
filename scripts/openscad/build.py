@@ -128,10 +128,13 @@ def assemble(out: Path) -> None:
     shutil.copy2(SOURCE / "COPYING", resources / "LICENSE")
     (resources / "VERSION").write_text(COMMIT + "\n", encoding="utf-8")
     (resources / "SOURCE.md").write_text(
-        f"# OpenSCAD\n\nGPL-2.0-or-later. Kaynak: {REMOTE} commit {COMMIT}.\n"
-        "Monge bu programı ayrı bir süreç olarak çalıştırır; Monge uygulamasına bağlanmaz.\n"
-        "Derleme: Monge deposu scripts/openscad/build.py (arayüzsüz, Manifold).\n"
-        "Yazı tipleri: Liberation 2.00.1 (SIL Open Font License).\n", encoding="utf-8")
+        f"# OpenSCAD\n\nGPL-2.0-or-later (`LICENSE`). Upstream: {REMOTE} commit {COMMIT}, unmodified.\n"
+        "Corresponding source: https://github.com/Nocetic/monge-engine/releases (the tag matching your Monge\n"
+        "version carries the OpenSCAD source with its submodules and the source archives of every bundled\n"
+        "library in Frameworks/; each library keeps its own license).\n"
+        "Build recipe: scripts/openscad/build.py in that repository (headless, Manifold).\n"
+        "Monge runs this program as a separate process; it is not linked into the Monge app.\n"
+        "Fonts: Liberation 2.00.1 (SIL Open Font License).\n", encoding="utf-8")
     (contents / "Info.plist").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
