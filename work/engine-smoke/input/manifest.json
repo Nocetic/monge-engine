@@ -1,0 +1,88 @@
+{
+  "commit": "8500fcdccaa10b5099ac20d252af3a7c560046f1",
+  "status": "Software test inputs only; not approved for physical printing",
+  "profiles": {
+    "machine": {
+      "file": "machine.json",
+      "source_chain": [
+        {
+          "file": "resources/profiles/Anycubic/machine/fdm_machine_common.json",
+          "sha256": "3638e91deaf66617a190bec5e9b484910fba0773ae167b07de992273274c5c66"
+        },
+        {
+          "file": "resources/profiles/Anycubic/machine/Anycubic Kobra X 0.4 nozzle.json",
+          "sha256": "08f8f437f771b42f2d6b969c6e9fb869cd8c0b08b3399756a3793e7d2744f339"
+        }
+      ],
+      "change": "inherits cleared after materializing parent values",
+      "name": "Anycubic Kobra X 0.4 nozzle"
+    },
+    "process": {
+      "file": "process.json",
+      "source_chain": [
+        {
+          "file": "resources/profiles/Anycubic/process/fdm_process_common.json",
+          "sha256": "a29bb298726874bbd82dd23aaceecc4843adcb367ee25efab1978d59aa3a87da"
+        },
+        {
+          "file": "resources/profiles/Anycubic/process/0.20mm Standard @Anycubic Kobra X 0.4 nozzle.json",
+          "sha256": "ca4f1ed4d7faa696e937c15b5d62d64f910c90da1e207ee6fc2532ff0275941e"
+        }
+      ],
+      "change": "inherits cleared after materializing parent values",
+      "name": "0.20mm Standard @Anycubic Kobra X"
+    },
+    "filament": {
+      "file": "filament.json",
+      "source_chain": [
+        {
+          "file": "resources/profiles/Anycubic/filament/fdm_filament_common.json",
+          "sha256": "3340d58325edd81893ad8a37868405c1a85c595972709d1f9c50698c6cdf67a3"
+        },
+        {
+          "file": "resources/profiles/Anycubic/filament/fdm_filament_pla.json",
+          "sha256": "adde78695bfa61d3af4e6d2b01579e7ae968d3788b5e49b50f22a7f2e53f5759"
+        },
+        {
+          "file": "resources/profiles/Anycubic/filament/Anycubic PLA @Anycubic Kobra X 0.4 nozzle.json",
+          "sha256": "0b5e0be6fa633ada3c3308f02c787616da714f4ecd2f35357858cbc0f64625c3"
+        }
+      ],
+      "change": "inherits cleared after materializing parent values",
+      "name": "Anycubic PLA @Anycubic Kobra X 0.4 nozzle"
+    }
+  },
+  "model": {
+    "file": "cube-20mm.stl",
+    "triangles": 12,
+    "dimensions_mm": [
+      20,
+      20,
+      20
+    ],
+    "signed_volume_mm3": 7999.999999999999,
+    "closed_oriented_edges": true
+  },
+  "comparison": {
+    "base": "process.json",
+    "variant": "process-coarse.json",
+    "changes": {
+      "layer_height": {
+        "before": "0.2",
+        "after": "0.28"
+      }
+    },
+    "purpose": "Verify that a manual parameter change affects actual slicing; not a device validation."
+  },
+  "cli_adjustment": {
+    "file": "machine-cli.json",
+    "key": "retraction_distances_when_cut",
+    "before": [
+      "0"
+    ],
+    "after": [
+      "18"
+    ],
+    "reason": "CLI validates disabled parameter against [10,18]; use engine default 18 with feature disabled. Original machine.json retained. Not physically validated."
+  }
+}
